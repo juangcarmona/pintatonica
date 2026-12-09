@@ -9,6 +9,8 @@ import {mountGigs} from './gigs-view';
 import {mountHome} from './home-view';
 import {bandAreas,bandArea} from './areas';
 import {protectUnsavedDeparture} from './unsaved';
+import {mountRoom} from './room-view';
+import {mountRehearsalForm} from './rehearsal-form';
 
 const status = document.querySelector<HTMLElement>('[data-access-status]');
 const dashboard = document.querySelector<HTMLElement>('[data-member-dashboard]');
@@ -56,10 +58,11 @@ void initializeBrowserFirebase().then((client) => {
       let stopArea=()=>{};
       if(current.id==='inicio')stopArea=mountHome(client.db,section).dispose;
       else if(current.id==='ensayos'){
-        const rehearsalList=document.createElement('div'),availability=document.createElement('div');availability.id='band-availability';availability.tabIndex=-1;section.append(rehearsalList,availability);
-        const stopRehearsals=mountRehearsals(client.db,rehearsalList),stopAvailability=mountAvailability(client.db,client.auth.currentUser.uid,availability);
-        stopArea=()=>{stopRehearsals();stopAvailability();};
-      }else if(current.id==='repertorio')stopArea=mountRepertoire(client.db,section);
+        const rehearsalList=document.createElement('div'),create=document.createElement('div'),availability=document.createElement('div');availability.id='band-availability';availability.tabIndex=-1;section.append(create,rehearsalList,availability);
+        const stopCreate=mountRehearsalForm(client.db,client.auth.currentUser.uid,create),stopRehearsals=mountRehearsals(client.db,rehearsalList),stopAvailability=mountAvailability(client.db,client.auth.currentUser.uid,availability);
+        stopArea=()=>{stopCreate();stopRehearsals();stopAvailability();};
+      }else if(current.id==='sala')stopArea=mountRoom(client.db,section);
+      else if(current.id==='repertorio')stopArea=mountRepertoire(client.db,section);
       else if(current.id==='setlists')stopArea=mountSetlists(client.db,section);
       else stopArea=mountGigs(client.db,section);
       let reached='';

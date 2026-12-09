@@ -7,6 +7,8 @@ import {
   initializeTestEnvironment,
 } from '@firebase/rules-unit-testing';
 import { collection, deleteDoc, doc, getDoc, getDocs, setDoc, writeBatch } from 'firebase/firestore';
+import {saveReservation} from '../../band/room-store.ts';
+import {changeOccupancy,emptyOccupancy,validateReservation} from '../../band/room.ts';
 
 let env;
 
@@ -34,6 +36,59 @@ const seedMembers = () =>
   });
 
 describe('firestore rules', () => {
+  const booking={date:'2026-12-10',start:'18:00',end:'20:00',title:'Ensayo',responsible:'Pablo',rehearsalId:''};
+  const memberDB=id=>env.authenticatedContext(id,{firebase:{sign_in_provider:'google.com'}}).firestore();
+  it('room reservations serialize simultaneous overlaps, allow adjacency and reject forged or standalone writes',async()=>{
+    await seedMembers();const alice=memberDB('alice'),bob=memberDB('bob');
+    const results=await Promise.allSettled([saveReservation(alice,'a',0,booking),saveReservation(bob,'b',0,booking)]);
+    assert.equal(results.filter(result=>result.status==='fulfilled').length,1);
+    assert.equal(results.filter(result=>result.status==='rejected').length,1);
+    await assertSucceeds(saveReservation(alice,'adjacent',0,{...booking,start:'20:00',end:'21:00'}));
+    await assertFails(setDoc(doc(alice,'roomReservations/forged'),{...validateReservation(booking),revision:1,cancelled:false}));
+    const empty={prefix:'',span:'',suffix:''},proof=changeOccupancy(emptyOccupancy(),1080,1200,true),oldDay=(await getDoc(doc(alice,'roomDays',booking.date))).data();
+    const batch=writeBatch(alice);
+    batch.set(doc(alice,'roomReservations/forged'),{...validateReservation(booking),revision:1,cancelled:false});
+    batch.set(doc(alice,'roomDays',booking.date),{revision:oldDay.revision+1,bookingId:'forged',bookingRevision:1,mask:proof.mask,released:emptyOccupancy(),release:empty,reserve:{prefix:proof.prefix,span:proof.span,suffix:proof.suffix}});
+    await assertFails(batch.commit());
+    const impossible=writeBatch(alice);
+    impossible.set(doc(alice,'roomReservations/impossible'),{...validateReservation(booking),date:'2026-02-31',revision:1,cancelled:false});
+    impossible.set(doc(alice,'roomDays/2026-02-31'),{revision:1,bookingId:'impossible',bookingRevision:1,mask:proof.mask,released:emptyOccupancy(),release:empty,reserve:{prefix:proof.prefix,span:proof.span,suffix:proof.suffix}});
+    await assertFails(impossible.commit());
+    await assertFails(setDoc(doc(alice,'roomDays',booking.date),{...oldDay,revision:oldDay.revision+1}));
+    for(const id of [null,'stranger','former']){
+      const db=id?memberDB(id):env.unauthenticatedContext().firestore();
+      await assertFails(getDocs(collection(db,'roomReservations')));await assertFails(getDoc(doc(db,'roomDays',booking.date)));
+      await assertFails(saveReservation(db,'denied',0,{...booking,start:'21:00',end:'22:00'}));
+    }
+  });
+  it('rescheduling is atomic across dates and cancellation frees only its interval',async()=>{
+    await seedMembers();const db=memberDB('alice');
+    await saveReservation(db,'moving',0,booking);await saveReservation(db,'other',0,{...booking,start:'20:00',end:'21:00'});
+    await assert.rejects(saveReservation(db,'moving',1,{...booking,start:'19:00',end:'20:30'}),/room-conflict/);
+    assert.equal((await getDoc(doc(db,'roomReservations/moving'))).data().start,'18:00');
+    await saveReservation(db,'moving',1,{...booking,start:'18:30',end:'20:00'});
+    await saveReservation(db,'moving',2,{...booking,date:'2026-12-11'});
+    assert.equal((await getDoc(doc(db,'roomDays',booking.date))).data().mask.slice(1080,1200),'0'.repeat(120));
+    assert.equal((await getDoc(doc(db,'roomDays',booking.date))).data().mask.slice(1200,1260),'1'.repeat(60));
+    await assert.rejects(saveReservation(db,'moving',2,{...booking,date:'2026-12-12'}),/shared-conflict/);
+    await saveReservation(db,'moving',3,{...booking,date:'2026-12-11'},true);
+    await saveReservation(db,'reuse',0,{...booking,date:'2026-12-11'});
+    await assertFails(deleteDoc(doc(db,'roomDays',booking.date)));
+    await assertFails(deleteDoc(doc(db,'roomReservations/other')));
+  });
+  it('linked reservations match rehearsal timing, are unique, and cannot drift through direct rehearsal edits',async()=>{
+    await seedMembers();const db=memberDB('alice');
+    const rehearsal={date:booking.date,start:booking.start,end:booking.end};
+    await setDoc(doc(db,'rehearsals/linked'),rehearsal);
+    await assertSucceeds(saveReservation(db,'rehearsal-linked',0,{...booking,rehearsalId:'linked'}));
+    await assert.rejects(saveReservation(db,'wrong-id',0,{...booking,date:'2026-12-11',rehearsalId:'linked'}),/rehearsal-mismatch/);
+    await setDoc(doc(db,'rehearsals/second'),{...rehearsal,start:'21:00',end:'22:00'});
+    await assertFails(saveReservation(db,'wrong-id',0,{...booking,start:'21:00',end:'22:00',rehearsalId:'second'}));
+    await assertFails(setDoc(doc(db,'rehearsals/linked'),{...rehearsal,start:'17:00'}));
+    await assertSucceeds(setDoc(doc(db,'rehearsals/linked'),{completed:true},{merge:true}));
+    await saveReservation(db,'rehearsal-linked',1,{...booking,rehearsalId:'linked'},true);
+    await assertSucceeds(setDoc(doc(db,'rehearsals/linked'),{...rehearsal,start:'17:00'}));
+  });
   it('gig publication exposes only the explicit whitelist and never private preparation or setlists',async()=>{
     await seedMembers();const member=env.authenticatedContext('alice',{firebase:{sign_in_provider:'google.com'}}).firestore(),anonymous=env.unauthenticatedContext().firestore();
     const gig={title:'Actuación',date:'2026-11-02',time:'19:00',venue:'Lugar',info:'Info pública',notes:'Privado',public:true};

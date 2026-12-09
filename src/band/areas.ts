@@ -1,6 +1,7 @@
 export const bandAreas = [
   {id:'inicio',label:'Inicio',path:'/band/'},
   {id:'ensayos',label:'Ensayos',path:'/band/ensayos/'},
+  {id:'sala',label:'Sala Frank Zappa',path:'/band/sala/'},
   {id:'repertorio',label:'Repertorio',path:'/band/repertorio/'},
   {id:'setlists',label:'Setlists',path:'/band/setlists/'},
   {id:'conciertos',label:'Conciertos',path:'/band/conciertos/'},

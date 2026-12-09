@@ -13,3 +13,11 @@ test('resources retain provider links and reject executable schemes or embedded 
   assert.throws(()=>validateSong({...song,resources:[{kind:'Partitura',label:'Mala',url:'javascript:alert(1)'}]}));
   assert.throws(()=>validateSong({...song,tempo:'-10'}));
 });
+test('song structure preserves repeated ordered blocks and direct chord text without publishing them',()=>{
+  const result=validateSong({...song,structure:['Intro (piano)','Estribillo','Puente','Estribillo'],chords:'Am | F | C | G'});
+  assert.deepEqual(result.structure,['Intro (piano)','Estribillo','Puente','Estribillo']);
+  assert.equal(result.chords,'Am | F | C | G');
+  assert.equal(publicSong(result).chords,undefined);
+  assert.throws(()=>validateSong({...song,structure:[' ']}));
+  assert.equal(validateSong(song).arrangement,'Privado');
+});

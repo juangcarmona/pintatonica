@@ -15,7 +15,7 @@ export function mountSetlists(db:Firestore,host:HTMLElement) {
   const targetRows:Record<string,Record<string,string>>={rehearsals:{},gigs:{}};
   const stops=['songs','rehearsals','gigs'].map(path=>onSnapshot(collection(db,path),{includeMetadataChanges:true},snapshot=>{
     if(snapshot.metadata.fromCache||snapshot.metadata.hasPendingWrites)return;
-    if(path==='songs'){songs=snapshot.docs.map(row=>({...row.data(),id:row.id} as Song)).sort((a,b)=>a.title.localeCompare(b.title));const selected=song.value;song.replaceChildren();for(const item of songs){const option=element('option',item.title);option.value=item.id;song.append(option);}if(songs.some(item=>item.id===selected))song.value=selected;renderOrder();}
+    if(path==='songs'){songs=snapshot.docs.map(row=>({...row.data(),id:row.id} as Song)).sort((a,b)=>a.title.localeCompare(b.title));const selected=song.value;song.replaceChildren();for(const item of songs.filter(item=>!item.deleted)){const option=element('option',item.title);option.value=item.id;song.append(option);}if(songs.some(item=>item.id===selected))song.value=selected;renderOrder();}
     else{targetRows[path]=Object.fromEntries(snapshot.docs.map(row=>[`${path}/${row.id}`,path==='gigs'?`Concierto: ${row.data().title}`:`Ensayo: ${row.data().date} · ${row.data().start} (Madrid)`]));targets={...targetRows.rehearsals,...targetRows.gigs};const selected=target.value;target.replaceChildren(element('option','Selecciona ensayo o concierto'));target.firstElementChild!.setAttribute('value','');for(const [id,name] of Object.entries(targets)){const option=element('option',name);option.value=id;target.append(option);}target.value=selected;}
     ready.add(path);editor.refresh();
   },()=>{ready.delete(path);editor.refresh();}));
