@@ -39,6 +39,8 @@ The harnesses seed/reset only local demo data; run them sequentially against tha
 - New browser harness: mobile 390×844 and desktop 1440×1000; light/dark screenshots visually reviewed. Block renaming/order/repetition, chord/legacy persistence, manual rehearsal creation, ordered preparation, linked booking/reload, conflict drafts, adjacency, reschedule/cancel, completed history/recordings, reopening and retained archived songs all passed. A remote completion preserves a dirty local draft and triggers conflict handling. No horizontal overflow or page errors.
 - Existing navigation, preparation and repertoire browser harnesses: both widths passed, including six-area admission/revocation/direct-entry/history, unsaved-leave choices, failed saves, two-member conflicts and public/private projection boundaries.
 
+- Follow-up mobile/tablet qualification: the full browser journey also passed at 820×1180 (tablet portrait) and 1180×820 (tablet landscape), with touch emulation and Spanish browser locale; mobile 390×844 and desktop 1440×1000 were rerun in the same suite. Saved reading-view and full-page screenshots cover rehearsal preparation, song details, room bookings and history with editors collapsed. These are local Chromium/emulator results, not physical-device qualification.
+
 ## Delivery boundary
 
 Build, automated tests and local emulator/browser evidence qualify the branch. They do not prove GitHub CI, merge, deployed Firestore rules, Cloudflare publication, live Google sign-in or connected-user acceptance. Frontend and rules must both be deployed after review; no production write, deployment or membership provisioning is part of this implementation run.

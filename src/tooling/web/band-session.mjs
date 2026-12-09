@@ -31,9 +31,9 @@ export async function cancelAreaLeave(page,area) {
   await page.getByRole('navigation',{name:'Backstage',exact:true}).getByRole('link',{name:area,exact:true}).click();
   assert.equal(observed,true,'Dirty navigation must offer a native leave choice');assert.equal(page.url(),before,'Continue editing retains the document');
 }
-export async function memberSession(browser,label,viewport,{reset=true,clock=false,openEditors=true,prepareAdmission,area='ensayos'}={}) {
+export async function memberSession(browser,label,viewport,{reset=true,clock=false,openEditors=true,prepareAdmission,area='ensayos',contextOptions={}}={}) {
   if(reset){const response=await fetch(`http://127.0.0.1:8080/emulator/v1/projects/${project}/databases/(default)/documents`,{method:'DELETE'});assert.equal(response.ok,true);}
-  const context=await browser.newContext({viewport});const page=await context.newPage();const errors=[];page.on('pageerror',error=>errors.push(error.message));
+  const context=await browser.newContext({...contextOptions,viewport});const page=await context.newPage();const errors=[];page.on('pageerror',error=>errors.push(error.message));
   if(clock)await page.clock.install({time:new Date()});
   await page.goto(origin+(area==='inicio'?'/band/':`/band/${area}/`));
   const pending=page.waitForEvent('popup');await page.getByRole('button',{name:'Entrar con Google',exact:true}).click();const popup=await pending;await popup.waitForLoadState();
