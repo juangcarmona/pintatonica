@@ -21,3 +21,4 @@ No generic multi-tenant service, messaging, streaming, ticketing or project mana
 
 Google supplies sign-in identity; membership is a separate band decision. Google Docs, Drive and YouTube may hold linked material. Google Calendar synchronization is explicitly deferred beyond the MVP.
 
+Shared single-room reservations for Frank Zappa support band coordination without extending the musical workspace into multiple bands. Other room users may be named as reservation contacts; their authentication and privileges are outside this change.

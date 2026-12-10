@@ -26,3 +26,5 @@ People MUST be able to enter an area directly, refresh and use browser back/forw
 ## Rationale
 
 Replace uncertain position and long private-page traversal with focused, identifiable destinations while preserving existing information, editing and access boundaries.
+
+The private workspace additionally provides Sala Frank Zappa as a separate room-reservation page. Ensayos provides upcoming and explicitly completed rehearsal views. Both retain current-area orientation, admission checks and unsaved-edit protection.

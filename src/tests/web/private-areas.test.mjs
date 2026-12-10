@@ -3,7 +3,7 @@ import {test} from 'node:test';
 import {bandAreas,bandDestination} from '../../band/areas.ts';
 import {planningSummary} from '../../band/planning-summary.ts';
 test('private onward destinations address distinct documents and a safe preparation fragment',()=>{
-  assert.equal(new Set(bandAreas.map(area=>area.path)).size,5);
+  assert.equal(new Set(bandAreas.map(area=>area.path)).size,6);
   assert.equal(bandDestination('ensayos','preparation-record with space'),'/band/ensayos/#preparation-record%20with%20space');
   assert.equal(bandDestination('inicio'),'/band/');
 });

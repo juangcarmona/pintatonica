@@ -40,3 +40,5 @@ Failed or unsaved edits must not be represented as saved shared focus. Inaccessi
 ## Postconditions
 
 Members can view and update shared musical preparation without task/project-management machinery.
+
+Members select and order rehearsal songs, inspect their structures and chords, maintain rehearsal objectives/notes and recording links, mark a session completed, and revisit completed sessions in history. A completed session can be reopened after correcting an accidental completion. Unsaved/conflicting edits remain available for correction.

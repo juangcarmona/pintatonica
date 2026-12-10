@@ -18,3 +18,5 @@ A separate band, business bounded context, permission role or data publication d
 ## Usage
 
 Public areas are Inicio, La banda, Repertorio, Media, Conciertos and Contacto, presented as linkable sections of one scrolling page. Private areas are Inicio, Ensayos, Repertorio, Setlists and Conciertos. Private areas have separate pages and are reached through member-only secondary navigation.
+
+Sala Frank Zappa is an additional private destination for room reservations. Ensayos includes upcoming sessions and completed-session history.

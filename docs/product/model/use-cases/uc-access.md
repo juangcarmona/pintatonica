@@ -41,3 +41,5 @@ Failed authentication or absent/inactive membership denies private reads and wri
 ## Postconditions
 
 An active member sees private band information in /band; other identities do not.
+
+Active members can also navigate to the separate Sala Frank Zappa reservation area under the same admission and revocation boundary. This change defines no guest access or new privilege policy.

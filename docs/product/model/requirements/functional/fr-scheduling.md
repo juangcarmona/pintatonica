@@ -18,3 +18,5 @@ Any active member MUST be able to explicitly confirm a full-group or partial can
 ## Rationale
 
 Find useful coordination windows and record actual agreement without conflating full-group possibilities, partial information and confirmed rehearsals.
+
+An active member may also enter an explicitly agreed rehearsal date and start/end time directly, without choosing a calculated availability window. Expected attendance is recorded explicitly; creating this rehearsal does not assert personal availability or reserve the room automatically.

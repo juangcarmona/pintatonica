@@ -7,7 +7,7 @@ import {publicProfile} from '../../public-site/content.ts';
 let app;
 before(async () => { app = await serveBuild(); });
 after(async () => { await app?.close(); });
-for (const [path, heading] of [['/', 'Pintatónica'], ['/band/', 'Backstage'], ['/band', 'Backstage'], ...['ensayos','repertorio','setlists','conciertos'].map(area=>[`/band/${area}/`,'Backstage'])]) {
+for (const [path, heading] of [['/', 'Pintatónica'], ['/band/', 'Backstage'], ['/band', 'Backstage'], ...['ensayos','sala','repertorio','setlists','conciertos'].map(area=>[`/band/${area}/`,'Backstage'])]) {
   test(`built ${path} is a branded, non-sensitive HTML shell`, async () => {
     const response = await fetch(app.url + path);
     assert.equal(response.status, 200);

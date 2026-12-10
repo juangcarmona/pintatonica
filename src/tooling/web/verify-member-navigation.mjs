@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {memberSession,visitArea,cancelAreaLeave,seedData,origin} from './band-session.mjs';
 const output=process.env.RUNTIME_OUTPUT??'artifacts/runtime/GH-30';await mkdir(output,{recursive:true});
-const areas=[['Inicio','/band/'],['Ensayos','/band/ensayos/'],['Repertorio','/band/repertorio/'],['Setlists','/band/setlists/'],['Conciertos','/band/conciertos/']];
+const areas=[['Inicio','/band/'],['Ensayos','/band/ensayos/'],['Sala Frank Zappa','/band/sala/'],['Repertorio','/band/repertorio/'],['Setlists','/band/setlists/'],['Conciertos','/band/conciertos/']];
 const browser=await chromium.launch({channel:process.env.PLAYWRIGHT_CHANNEL??'msedge'}),observations=[];
 try{
   for(const[label,viewport]of [['mobile',{width:390,height:844}],['desktop',{width:1440,height:1000}]]){
@@ -15,7 +15,7 @@ try{
     await seedData(`availability/${uid}/overrides/${date}`,{intervals:[{start:'18:00',end:'21:00'}]});
     const current=async(name,path)=>{
       await page.locator('[data-member-dashboard]').waitFor({state:'visible'});
-      const nav=page.getByRole('navigation',{name:'Backstage',exact:true});assert.equal(await nav.getByRole('link').count(),5);
+      const nav=page.getByRole('navigation',{name:'Backstage',exact:true});assert.equal(await nav.getByRole('link').count(),areas.length);
       assert.equal(await nav.locator('[aria-current=page]').count(),1);assert.equal(await nav.locator('[aria-current=page]').innerText(),name);
       assert.equal(new URL(page.url()).pathname,path);assert.equal(await page.locator('[data-band-workspace] > div').count(),1);
       assert.equal(await nav.locator('[aria-current=page]').evaluate(node=>getComputedStyle(node).fontWeight),'700');
@@ -52,7 +52,7 @@ try{
     for(const[,path]of areas){await page.goto(origin+path);await page.getByRole('button',{name:'Entrar con Google',exact:true}).waitFor();assert.equal(await page.locator('.band-navigation').count(),0);assert.equal(await page.locator('[data-member-dashboard]').isVisible(),false);}
     const popupPending=page.waitForEvent('popup');await page.getByRole('button',{name:'Entrar con Google',exact:true}).click();const popup=await popupPending;await popup.waitForLoadState();await popup.getByText('Add new account',{exact:true}).click();await popup.locator('#email-input').fill(`nonmember-${label}-${Date.now()}@example.test`);await popup.locator('#display-name-input').fill('No miembro sintético');await popup.getByRole('button',{name:'Sign in with Google.com',exact:true}).click();await page.waitForFunction(()=>document.querySelector('[data-access-status]').textContent.includes('no tiene una membresía'));
     for(const[,path]of areas){await page.goto(origin+path);await page.waitForFunction(()=>document.querySelector('[data-access-status]').textContent.includes('no tiene una membresía'));assert.equal(await page.locator('.band-navigation').count(),0);assert.equal(await page.locator('[data-member-dashboard]').isVisible(),false);}
-    assert.deepEqual(errors,[]);observations.push({viewport:label,fiveSeparatePages:true,oneCurrentSecondaryArea:true,selectedAreaOnly:true,directRefreshHistory:true,allAreaRevocationAndInactiveDirectDenial:true,allSignedOutAndNonmemberPagesWithholdNavigation:true,sevenFormKindsProtected:true,cancelLeaveKeepsDraft:true,deliberateLeaveDiscards:true,failedSaveRemainsProtected:true,dirtyRefreshAndHistoryCancelled:true,successfulSaveClearsProtection:true,noOverflow:true,pageErrors:0});await context.close();
+    assert.deepEqual(errors,[]);observations.push({viewport:label,sixSeparatePages:true,oneCurrentSecondaryArea:true,selectedAreaOnly:true,directRefreshHistory:true,allAreaRevocationAndInactiveDirectDenial:true,allSignedOutAndNonmemberPagesWithholdNavigation:true,sevenFormKindsProtected:true,cancelLeaveKeepsDraft:true,deliberateLeaveDiscards:true,failedSaveRemainsProtected:true,dirtyRefreshAndHistoryCancelled:true,successfulSaveClearsProtection:true,noOverflow:true,pageErrors:0});await context.close();
   }
   await writeFile(`${output}/member-navigation.json`,JSON.stringify(observations,null,2)+'\n');console.log(JSON.stringify(observations));
 }finally{await browser.close();}

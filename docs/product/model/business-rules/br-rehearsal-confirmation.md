@@ -24,3 +24,5 @@ A three-member window remains coordination information until an active member co
 ## Exceptions
 
 No administrator role, granular confirmation permission or messaging platform is required. Non-members and inactive members cannot confirm.
+
+An active member may also enter an explicitly agreed rehearsal date and start/end time directly, without choosing a calculated availability window. Expected attendance is recorded explicitly; creating this rehearsal does not assert personal availability or reserve the room automatically.
