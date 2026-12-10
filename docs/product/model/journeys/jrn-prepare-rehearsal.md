@@ -27,3 +27,4 @@ Focus may be incomplete; any active member may complete or update it. External r
 
 The member can use the band's shared preparation context without project-management machinery.
 
+Members order the songs and record objectives before the rehearsal, then mark the session completed and retain rehearsal notes and recording links for later consultation.

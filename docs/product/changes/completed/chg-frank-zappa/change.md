@@ -2,7 +2,7 @@
 id: CHG-FRANK-ZAPPA
 type: product-change
 title: Plan rehearsals and reserve the room Frank Zappa
-status: proposed
+status: applied
 base-revision: 182a4a3fb0418b8a38271c0879e526fb6d3470d1
 operations:
   add:
@@ -39,6 +39,8 @@ Rehearsal preparation lacks a directly editable block structure/chord sheet, an 
 Members prepare ordered songs and objectives, maintain song structures and chord text, record completed rehearsals and recording links, and reserve the room Frank Zappa without overlaps.
 
 ## Rationale
+
+Juan approved integration and deployment of the reviewed change on 2026-12-10 with “fusiona y desplegamos”. This authorizes applying the proposed product definition before merging the reviewed implementation. Guest/priority privileges remain excluded.
 
 Juan requested the practical workflows shown in Pablo's screenshots and room reservations, then explicitly requested implementation. On 2026-12-09 he excluded privilege design and implementation and corrected the room name to Frank Zappa. Screenshots are evidence of desired workflows, not proof of Pablo's persistence or security.
 

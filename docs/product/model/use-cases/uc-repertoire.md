@@ -40,3 +40,4 @@ Unavailable or unauthorised external resources remain subject to their own permi
 
 Musical metadata and resources are organised without requiring large-media duplication.
 
+Members maintain ordered structure blocks, including repeated blocks, and chord text directly in the song details. Song deletion is explicit and confirmed; rehearsal history retains the identity of previously selected songs.

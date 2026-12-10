@@ -15,3 +15,4 @@ The product MUST organise Pintatónica repertoire and song details. Song metadat
 
 Provide an organised musical home while respecting existing resource ownership and permissions.
 
+Song details MUST support editable, ordered named structure blocks, including repeated sections, and directly recorded chord text alongside arrangement notes and linked resources. Existing free-text arrangements and resource links remain available. Deleting a song requires explicit confirmation and must leave historical rehearsal references understandable.

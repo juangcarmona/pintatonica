@@ -16,3 +16,5 @@ Any active member MUST be able to create and edit lightweight ordered setlists f
 ## Rationale
 
 Make musical preparation useful collaboratively while keeping it lightweight.
+
+Members MUST be able to select and order songs for an upcoming rehearsal, record its objectives and notes, explicitly mark it completed and consult a reverse-chronological history with rehearsal-specific recording links and notes. Completion is explicit rather than inferred from the date. Existing rehearsal timing and attendance remain available.

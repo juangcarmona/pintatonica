@@ -4,9 +4,9 @@
 
 Juan requested implementation of the workflows shown in Pablo's screenshots and reservations for the room **Frank Zappa**, explicitly deferring privileges on 2026-12-09. Existing authority: `UC-PREPARE`, `UC-REPERTOIRE`, `UC-CONFIRM`, `FR-PREPARATION`, `FR-REPERTOIRE`, `FR-NAVIGATION`, `BR-MEMBERSHIP`, `QR-SECURITY` and `BR-PUBLIC-SELECTION` in the [accepted model](../../product/model/).
 
-[CHG-FRANK-ZAPPA](../../product/changes/active/chg-frank-zappa/change.md) contains complete proposed artifacts for the additional intent, including `UC-RESERVE-ROOM`, `BR-ROOM-RESERVATIONS` and `FR-ROOM-RESERVATIONS`. It remains proposed; this branch does not approve/apply it or modify the accepted model. Human product review/application and integration remain pending. The notes below describe candidate source and verification, not accepted architecture or production state.
+[CHG-FRANK-ZAPPA](../../product/changes/completed/chg-frank-zappa/change.md) records the additional intent, including `UC-RESERVE-ROOM`, `BR-ROOM-RESERVATIONS` and `FR-ROOM-RESERVATIONS`. Juan explicitly authorized merge and deployment on 2026-12-10; the validated Product Change was approved and applied through ProductShape before integration. The accepted model now includes that delta. The notes below describe implementation and verification; production publication and live-user acceptance require separate evidence.
 
-## Candidate implementation
+## Implementation
 
 - Ensayos supports creating an agreed date/time directly, selecting expected attendees, ordering songs, sharing objectives/notes and linking session recordings. Availability-derived confirmation remains available and does not reserve the room automatically. Completed sessions move to a reverse-chronological history and can be reopened. An elapsed but unclosed session stays visible for closure. A remote completion preserves a dirty local preparation for conflict handling.
 - Repertorio adds ordered, repeated, renameable structure blocks and directly editable chord text. Existing arrangement text/resources remain readable. Confirmed deletion archives the song outside the active catalogue and public projection; existing rehearsal/setlist references retain the musical identity.
@@ -24,7 +24,7 @@ The single-room day is deliberately a serialization point, suited to the request
 Use Node >=22.12 with TypeScript stripping available (verified locally with Node 24.11.1), pnpm 10.34.6 and Java 21. The host's distro Node 22 lacks TypeScript support; a cached Node 24 runtime was used without changing package dependencies.
 
 1. `pnpm install --frozen-lockfile`
-2. `pnpm verify` and `pnpm exec prodshape change validate CHG-FRANK-ZAPPA`
+2. `pnpm verify` (the applied change is archived; the accepted model is validated by `pnpm product:validate`)
 3. For browser evidence, start `pnpm firebase:emulators` and wait for both Auth/Firestore readiness. Use only `demo-pintatonica`.
 4. Start `pnpm dev --host 127.0.0.1` with complete demo public configuration and `PUBLIC_FIREBASE_USE_EMULATORS=true` (see `.env.example`). No real credentials or member identities are needed.
 5. Run `PLAYWRIGHT_CHANNEL=chromium pnpm verify:frank-zappa`; predecessor coverage uses `node src/tooling/web/verify-member-navigation.mjs`, `node src/tooling/web/verify-preparation-runtime.mjs` and `node src/tooling/web/verify-repertoire-runtime.mjs` with the same browser channel.
@@ -40,6 +40,10 @@ The harnesses seed/reset only local demo data; run them sequentially against tha
 - Existing navigation, preparation and repertoire browser harnesses: both widths passed, including six-area admission/revocation/direct-entry/history, unsaved-leave choices, failed saves, two-member conflicts and public/private projection boundaries.
 
 - Follow-up mobile/tablet qualification: the full browser journey also passed at 820×1180 (tablet portrait) and 1180×820 (tablet landscape), with touch emulation and Spanish browser locale; mobile 390×844 and desktop 1440×1000 were rerun in the same suite. Saved reading-view and full-page screenshots cover rehearsal preparation, song details, room bookings and history with editors collapsed. These are local Chromium/emulator results, not physical-device qualification.
+
+## Integration authorization on 2026-12-10
+
+Juan requested “fusiona y desplegamos” after reviewing the implementation and mobile/tablet results. The ProductShape apply dry run reported 6 additions, 14 modifications and no removals, followed by application through the installed CLI. Runtime/application code is unchanged by this integration closeout. Repository identity was verified as `juangcarmona/pintatonica`, numeric ID `1404000753`. Native Cloudflare main-branch deployment remains the frontend publication mechanism; Firestore rules require an authenticated Firebase operator session for the existing `pintatonica-band` project. No membership or privilege provisioning is authorized by this deployment.
 
 ## Delivery boundary
 

@@ -39,3 +39,5 @@ A non-member or inactive member cannot confirm. Overlap detection never performs
 ## Postconditions
 
 Members see the agreed rehearsal's time, expected/available members and full-group or partial-attendance distinction separately from candidate windows.
+
+An active member may also enter an explicitly agreed rehearsal date and start/end time directly, without choosing a calculated availability window. Expected attendance is recorded explicitly; creating this rehearsal does not assert personal availability or reserve the room automatically.
